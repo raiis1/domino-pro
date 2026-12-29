@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="obsidian" data-tile-style="ivory3d">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حاسبة الدومنة الملكية PRO | إلى مصطفى المعموري</title>
+
+    <!-- PWA & Mobile App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="الدومنة PRO">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#080B10" id="metaThemeColor">
+    <meta name="description" content="حاسبة الدومنة الملكية PRO العراقية - تتبع القطع والبولات والطوفان مع محرك التكبير وملء الشاشة.">
+
+    <!-- Inline SVG App Icon (6-6 Royal Gold Domino) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23080B10' stroke='%23D4AF37' stroke-width='4'/%3E%3Crect x='30' y='14' width='60' height='92' rx='12' fill='%23131A26' stroke='%23D4AF37' stroke-width='3'/%3E%3Cline x1='36' y1='60' x2='84' y2='60' stroke='%23D4AF37' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='28' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='28' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='39' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='39' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='50' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='50' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='70' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='70' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='81' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='81' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='92' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='92' r='4.5' fill='%23F8FAFC'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23080B10' stroke='%23D4AF37' stroke-width='4'/%3E%3Crect x='30' y='14' width='60' height='92' rx='12' fill='%23131A26' stroke='%23D4AF37' stroke-width='3'/%3E%3Cline x1='36' y1='60' x2='84' y2='60' stroke='%23D4AF37' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='28' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='28' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='39' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='39' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='50' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='50' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='70' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='70' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='81' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='81' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='92' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='92' r='4.5' fill='%23F8FAFC'/%3E%3C/svg%3E">
+
+    <style>
+        /* =====================================================================
+           1. LUXURY THEME VARIABLES & ZOOM SCALING ENGINE
+           ===================================================================== */
+        :root {
+            /* Dynamic Scaling Variables controlled by JS */
+            --tile-scale: 1;
+            --double-scale: 1;
+            --grid-cols: 4;
+            --board-gap: 8px;
+        }
+
+        :root, [data-theme="obsidian"] {
+            --bg-main: #080B10;
+            --bg-grad-1: rgba(212, 175, 55, 0.10);
+            --bg-grad-2: rgba(16, 185, 129, 0.06);
+            --bg-surface: rgba(17, 23, 34, 0.92);
+            --bg-elevated: #1A2333;
+            --bg-input: #0B1018;
+            --bg-header: rgba(8, 11, 16, 0.94);
+            --border-subtle: rgba(212, 175, 55, 0.18);
+            --border-strong: rgba(212, 175, 55, 0.48);
+            --accent: #D4AF37;
+            --accent-bright: #FDE68A;
+            --accent-contrast: #080B10;
+            --accent-soft: rgba(212, 175, 55, 0.15);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --hand: #10B981;
+            --hand-soft: rgba(16, 185, 129, 0.17);
+            --danger: #EF4444;
+            --danger-soft: rgba(239, 68, 68, 0.16);
+            --info: #38BDF8;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="emerald"] {
+            --bg-main: #051812;
+            --bg-grad-1: rgba(229, 193, 88, 0.12);
+            --bg-grad-2: rgba(16, 185, 129, 0.14);
+            --bg-surface: rgba(10, 38, 29, 0.92);
+            --bg-elevated: #123A2D;
+            --bg-input: #04120E;
+            --bg-header: rgba(5, 24, 18, 0.94);
+            --border-subtle: rgba(229, 193, 88, 0.22);
+            --border-strong: rgba(229, 193, 88, 0.55);
+            --accent: #E5C158;
+            --accent-bright: #FEF08A;
+            --accent-contrast: #051812;
+            --accent-soft: rgba(229, 193, 88, 0.16);
+            --text-main: #F2FAF7;
+            --text-muted: #91B8AA;
+            --hand: #34D399;
+            --hand-soft: rgba(52, 211, 153, 0.18);
+            --danger: #F87171;
+            --danger-soft: rgba(248, 113, 113, 0.17);
+            --info: #38BDF8;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="sapphire"] {
+            --bg-main: #060D1C;
+            --bg-grad-1: rgba(56, 189, 248, 0.12);
+            --bg-grad-2: rgba(99, 102, 241, 0.09);
+            --bg-surface: rgba(13, 24, 48, 0.92);
+            --bg-elevated: #16284C;
+            --bg-input: #050A16;
+            --bg-header: rgba(6, 13, 28, 0.94);
+            --border-subtle: rgba(56, 189, 248, 0.22);
+            --border-strong: rgba(56, 189, 248, 0.55);
+            --accent: #38BDF8;
+            --accent-bright: #BAE6FD;
+            --accent-contrast: #060D1C;
+            --accent-soft: rgba(56, 189, 248, 0.15);
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --hand: #10B981;
+            --hand-soft: rgba(16, 185, 129, 0.18);
+            --danger: #FB7185;
+            --danger-soft: rgba(251, 113, 133, 0.17);
+            --info: #A78BFA;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="burgundy"] {
+            --bg-main: #18070C;
+            --bg-grad-1: rgba(245, 158, 11, 0.12);
+            --bg-grad-2: rgba(190, 18, 60, 0.16);
+            --bg-surface: rgba(38, 13, 22, 0.92);
+            --bg-elevated: #3A1522;
+            --bg-input: #110509;
+            --bg-header: rgba(24, 7, 12, 0.94);
+            --border-subtle: rgba(245, 158, 11, 0.24);
+            --border-strong: rgba(245, 158, 11, 0.56);
+            --accent: #F59E0B;
+            --accent-bright: #FDE68A;
+            --accent-contrast: #18070C;
+            --accent-soft: rgba(245, 158, 11, 0.16);
+            --text-main: #FFF7F8;
+            --text-muted: #D1A5B0;
+            --hand: #10B981;
+            --hand-soft: rgba(16, 185, 129, 0.18);
+            --danger: #FB7185;
+            --danger-soft: rgba(251, 113, 133, 0.18);
+            --info: #38BDF8;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="ivory"] {
+            --bg-main: #F4EFE6;
+            --bg-grad-1: rgba(180, 130, 22, 0.10);
+            --bg-grad-2: rgba(16, 185, 129, 0.07);
+            --bg-surface: rgba(255, 255, 255, 0.94);
+            --bg-elevated: #EDE6D8;
+            --bg-input: #F8F4EC;
+            --bg-header: rgba(244, 239, 230, 0.95);
+            --border-subtle: rgba(161, 118, 22, 0.22);
+            --border-strong: rgba(161, 118, 22, 0.55);
+            --accent: #B48216;
+            --accent-bright: #8A610C;
+            --accent-contrast: #FFFFFF;
+            --accent-soft: rgba(180, 130, 22, 0.14);
+            --text-main: #1C1917;
+            --text-muted: #6B6256;
+            --hand: #059669;
+            --hand-soft: rgba(5, 150, 105, 0.14);
+            --danger: #DC2626;
+            --danger-soft: rgba(220, 38, 38, 0.13);
+            --info: #0284C7;
+            --card-shadow: 0 6px 18px rgba(85, 68, 35, 0.10);
+        }
+
+        /* =====================================================================
+           2. RESET & BASE LAYOUT
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", "Tahoma", "Arial", sans-serif;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 50% 0%, var(--bg-grad-1) 0%, transparent 55%),
+                radial-gradient(circle at 100% 100%, var(--bg-grad-2) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 92px;
+            overflow-x: hidden;
+            overscroll-behavior-y: none;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        button, input, select { font-family: inherit; color: inherit; }
+        button { cursor: pointer; border: none; background: none; }
+        .hidden { display: none !important; }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* =====================================================================
+           3. FOCUS MODE & FIT-SCREEN BODY MODIFIERS
+           ===================================================================== */
+        body.focus-mode .hide-in-focus { display: none !important; }
+        body.focus-mode { padding-bottom: 62px; }
+
+        body.fit-screen-active {
+            padding-bottom: 84px;
+        }
+        body.fit-screen-active .lux-card {
+            padding: 6px 8px;
+            margin-bottom: 5px;
+            border-radius: 12px;
+        }
+        body.fit-screen-active .card-header { margin-bottom: 4px; }
+        body.fit-screen-active .stats-strip { margin-bottom: 5px; gap: 4px; }
+        body.fit-screen-active .stat-pill { padding: 4px 2px; border-radius: 10px; }
+        body.fit-screen-active .stat-val { font-size: 0.85rem; }
+        body.fit-screen-active .stat-label { font-size: 0.58rem; }
+        body.fit-screen-active .radar-card { padding: 4px 2px; gap: 2px; border-radius: 9px; }
+        body.fit-screen-active .radar-top { font-size: 0.64rem; }
+        body.fit-screen-active .mini-badge { font-size: 0.52rem; padding: 0 3px; }
+        body.fit-screen-active .main-content { padding-top: 5px; }
+
+        /* Floating Exit Focus Button */
+        .exit-focus-fab {
+            position: fixed;
+            top: 8px;
+            left: 10px;
+            z-index: 70;
+            background: var(--accent);
+            color: var(--accent-contrast);
+            font-size: 0.74rem;
+            font-weight: 900;
+            padding: 6px 12px;
+            border-radius: 99px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* =====================================================================
+           4. STICKY HEADER & DEDICATION RIBBON
+           ===================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .dedication-ribbon {
+            background: linear-gradient(90deg, transparent 0%, var(--accent-soft) 50%, transparent 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 5px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-title {
+            font-size: 0.88rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .dedication-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            color: var(--accent-bright);
+            background: var(--accent-soft);
+            border: 1px solid var(--border-strong);
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            padding: 6px 10px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .tool-btn {
+            min-height: 34px;
+            padding: 4px 9px;
+            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-size: 0.73rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+            white-space: nowrap;
+        }
+        .tool-btn:active { transform: scale(0.94); }
+        .tool-btn:disabled { opacity: 0.35; pointer-events: none; }
+        .tool-btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); font-weight: 900; }
+        .tool-btn.danger { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.35); color: var(--danger); }
+        .tool-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright); }
+
+        /* =====================================================================
+           5. CARDS, STATS STRIP & CONTROLS
+           ===================================================================== */
+        .main-content { padding-top: 8px; flex: 1; }
+
+        .lux-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 9px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 7px;
+        }
+
+        .card-title {
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-sub { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+
+        /* 5-Card Compact Live Stats Strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-pill {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 6px 3px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-label { font-size: 0.62rem; font-weight: 800; color: var(--text-muted); }
+        .stat-val { font-size: 0.96rem; font-weight: 900; line-height: 1.2; margin-top: 1px; }
+
+        /* Mode Switcher (3 modes) */
+        .mode-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 4px;
+            margin-bottom: 7px;
+        }
+
+        .mode-btn {
+            min-height: 34px;
+            border-radius: 9px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.16s ease;
+        }
+        .mode-btn.active-played { background: var(--accent); color: var(--accent-contrast); }
+        .mode-btn.active-hand { background: var(--hand); color: #04150E; }
+        .mode-btn.active-pass { background: var(--danger); color: #FFFFFF; }
+
+        /* Zoom & Fit-Screen Presets Bar */
+        .presets-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .preset-pill {
+            flex: 1;
+            min-width: 62px;
+            min-height: 32px;
+            padding: 4px 6px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .preset-pill.active {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
+            font-weight: 900;
+        }
+
+        /* Fine-Grained Zoom Panel */
+        .zoom-drawer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            min-width: 96px;
+        }
+
+        .step-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.85rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-btn:active { transform: scale(0.92); }
+
+        .zoom-range {
+            flex: 1;
+            accent-color: var(--accent);
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .zoom-pct {
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 38px;
+            text-align: left;
+            direction: ltr;
+        }
+
+        /* =====================================================================
+           6. DEDICATED DOUBLES BAR (شريط البولات / الدبلات)
+           ===================================================================== */
+        .doubles-strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: calc(5px * var(--double-scale));
+            align-items: stretch;
+        }
+
+        .double-tile {
+            position: relative;
+            border-radius: calc(9px * var(--double-scale));
+            padding: calc(4px * var(--double-scale)) calc(2px * var(--double-scale));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: calc(2px * var(--double-scale));
+            transition: transform 0.12s ease, opacity 0.18s ease, border-color 0.18s ease;
+            user-select: none;
+        }
+        .double-tile:active { transform: scale(0.92); }
+        .double-tile.is-played { opacity: 0.25; transform: scale(0.92); }
+        .double-tile.is-hand {
+            border: 2px solid var(--hand) !important;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4) !important;
+        }
+
+        .double-pip-grid {
+            width: calc(24px * var(--double-scale));
+            height: calc(24px * var(--double-scale));
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            place-items: center;
+            padding: 1px;
+        }
+
+        .double-divider {
+            width: 78%;
+            height: 1.5px;
+            border-radius: 99px;
+        }
+
+        .double-label {
+            font-size: calc(0.6rem * max(0.82, var(--double-scale)));
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            margin-top: 1px;
+        }
+
+        /* =====================================================================
+           7. IRAQI NUMBER RADAR (رادار الأرقام العراقي)
+           ===================================================================== */
+        .radar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .radar-card {
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 6px 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: all 0.14s ease;
+        }
+        .radar-card:active { transform: scale(0.94); }
+        .radar-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+        .radar-card.burned { border-color: rgba(239, 68, 68, 0.45); opacity: 0.78; }
+        .radar-card.passed { border-color: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.28); }
+
+        .radar-top { font-size: 0.7rem; font-weight: 900; line-height: 1.1; }
+        .radar-count { font-size: 0.64rem; font-weight: 900; color: var(--accent); direction: ltr; }
+        .radar-bar { width: 90%; height: 4px; background: var(--bg-input); border-radius: 99px; overflow: hidden; }
+        .radar-bar-fill { height: 100%; border-radius: 99px; transition: width 0.22s ease; }
+
+        .mini-badge {
+            font-size: 0.54rem;
+            font-weight: 900;
+            padding: 1px 3px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        .badge-burn { background: var(--danger-soft); color: var(--danger); }
+        .badge-pass { background: var(--danger); color: #fff; }
+        .badge-ok { color: var(--text-muted); font-weight: 700; }
+
+        /* =====================================================================
+           8. 28 DOMINO BOARD & SCALABLE 3x3 PIP ENGINE
+           ===================================================================== */
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+            gap: var(--board-gap);
+        }
+
+        .suit-group { margin-bottom: 10px; }
+        .suit-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3px 8px;
+            margin-bottom: 6px;
+            border-right: 3px solid var(--accent);
+            font-size: 0.76rem;
+            font-weight: 900;
+        }
+
+        .domino-tile {
+            position: relative;
+            border-radius: calc(11px * var(--tile-scale));
+            padding: calc(5px * var(--tile-scale)) calc(4px * var(--tile-scale));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: calc(3px * var(--tile-scale));
+            transition: transform 0.12s ease, opacity 0.18s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            user-select: none;
+            width: 100%;
+        }
+
+        .domino-tile:active { transform: translateY(2px) scale(0.95); }
+
+        /* Visual Style 1: Ivory 3D Royal (Default) */
+        [data-tile-style="ivory3d"] .domino-tile,
+        [data-tile-style="ivory3d"] .double-tile {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F7F2E7 65%, #E6DEC9 100%);
+            border: 1.5px solid #C8B897;
+            box-shadow: 0 calc(3px * var(--tile-scale)) 0 #9D8D6E, 0 5px 10px rgba(0, 0, 0, 0.30);
+        }
+        [data-tile-style="ivory3d"] .pip {
+            background: #1A1715;
+            box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.7);
+        }
+        [data-tile-style="ivory3d"] .tile-divider,
+        [data-tile-style="ivory3d"] .double-divider { background: #A69574; }
+        [data-tile-style="ivory3d"] .tile-sum { color: #75674D; }
+
+        /* Visual Style 2: Obsidian Dark */
+        [data-tile-style="obsidian"] .domino-tile,
+        [data-tile-style="obsidian"] .double-tile {
+            background: linear-gradient(155deg, #1E283A 0%, #121824 65%, #0B0F17 100%);
+            border: 1.5px solid var(--border-strong);
+            box-shadow: 0 calc(3px * var(--tile-scale)) 0 #04060A, 0 5px 10px rgba(0, 0, 0, 0.42);
+        }
+        [data-tile-style="obsidian"] .pip {
+            background: #FEF9C3;
+            box-shadow: 0 0 4px rgba(212, 175, 55, 0.45);
+        }
+        [data-tile-style="obsidian"] .tile-divider,
+        [data-tile-style="obsidian"] .double-divider { background: var(--accent); opacity: 0.75; }
+        [data-tile-style="obsidian"] .tile-sum { color: var(--text-muted); }
+
+        /* Visual Style 3: Tournament Colored Pips */
+        [data-tile-style="colored"] .domino-tile,
+        [data-tile-style="colored"] .double-tile {
+            background: linear-gradient(155deg, #1A2232 0%, #101622 65%, #090D14 100%);
+            border: 1.5px solid var(--border-strong);
+            box-shadow: 0 calc(3px * var(--tile-scale)) 0 #04060A, 0 5px 10px rgba(0, 0, 0, 0.42);
+        }
+        [data-tile-style="colored"] .tile-divider,
+        [data-tile-style="colored"] .double-divider { background: rgba(255, 255, 255, 0.28); }
+        [data-tile-style="colored"] .tile-sum { color: var(--text-muted); }
+        [data-tile-style="colored"] [data-val="6"] .pip { background: #EF4444; box-shadow: 0 0 5px rgba(239, 68, 68, 0.65); }
+        [data-tile-style="colored"] [data-val="5"] .pip { background: #10B981; box-shadow: 0 0 5px rgba(16, 185, 129, 0.65); }
+        [data-tile-style="colored"] [data-val="4"] .pip { background: #38BDF8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.65); }
+        [data-tile-style="colored"] [data-val="3"] .pip { background: #F59E0B; box-shadow: 0 0 5px rgba(245, 158, 11, 0.65); }
+        [data-tile-style="colored"] [data-val="2"] .pip { background: #A855F7; box-shadow: 0 0 5px rgba(168, 85, 247, 0.65); }
+        [data-tile-style="colored"] [data-val="1"] .pip { background: #06B6D4; box-shadow: 0 0 5px rgba(6, 182, 212, 0.65); }
+
+        /* Tile States */
+        .domino-tile.is-hand {
+            border: 2px solid var(--hand) !important;
+            box-shadow: 0 calc(3px * var(--tile-scale)) 0 #064E3B, 0 0 14px rgba(16, 185, 129, 0.45) !important;
+        }
+        .domino-tile.is-played {
+            opacity: 0.24;
+            transform: scale(0.93);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5) !important;
+        }
+        .domino-tile.is-double:not(.is-played):not(.is-hand) {
+            outline: 1.5px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        .pip-grid {
+            width: min(100%, calc(42px * var(--tile-scale)));
+            aspect-ratio: 1 / 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            place-items: center;
+            padding: calc(2px * var(--tile-scale));
+        }
+
+        .pip {
+            width: 72%;
+            height: 72%;
+            border-radius: 50%;
+        }
+
+        .tile-divider {
+            width: 82%;
+            height: calc(1.8px * max(0.7, var(--tile-scale)));
+            border-radius: 99px;
+        }
+
+        .tile-badge-hand {
+            position: absolute;
+            top: -5px;
+            right: -3px;
+            background: var(--hand);
+            color: #03150E;
+            font-size: calc(0.55rem * max(0.75, min(1.1, var(--tile-scale))));
+            font-weight: 900;
+            padding: 1px 4px;
+            border-radius: 99px;
+            line-height: 1.1;
+        }
+
+        .tile-badge-played {
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            color: var(--accent);
+            font-size: 0.68rem;
+            font-weight: 900;
+        }
+
+        .tile-sum {
+            position: absolute;
+            bottom: 2px;
+            left: 4px;
+            font-size: calc(0.54rem * max(0.75, min(1.1, var(--tile-scale))));
+            font-weight: 800;
+            opacity: 0.78;
+        }
+
+        /* =====================================================================
+           9. ADVISOR, SCOREBOARD & APPEARANCE STUDIO
+           ===================================================================== */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        @media (max-width: 520px) { .two-col-resp { grid-template-columns: 1fr; } }
+
+        .select-input, .num-input {
+            width: 100%;
+            min-height: 38px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 0 10px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .advice-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-right: 3px solid var(--accent);
+            border-radius: 11px;
+            padding: 9px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            line-height: 1.55;
+            margin-bottom: 7px;
+        }
+        .advice-box.danger { border-right-color: var(--danger); }
+        .advice-box.success { border-right-color: var(--hand); }
+
+        .pill-chip {
+            display: inline-block;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            padding: 2px 7px;
+            border-radius: 7px;
+            margin: 2px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            direction: ltr;
+        }
+
+        .team-name-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--border-strong);
+            font-size: 0.95rem;
+            font-weight: 900;
+            width: 130px;
+            padding-bottom: 2px;
+            outline: none;
+        }
+
+        .score-big {
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.1;
+            margin: 6px 0;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 9px;
+        }
+        .progress-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+
+        .quick-pts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
+        .pts-btn {
+            min-height: 34px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.78rem;
+            font-weight: 900;
+        }
+        .pts-btn:active { transform: scale(0.94); }
+
+        .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .theme-card {
+            min-height: 46px;
+            border-radius: 12px;
+            padding: 7px 9px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+        .theme-card.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-bright); }
+        .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); flex-shrink: 0; }
+
+        .history-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 7px 10px;
+            margin-bottom: 5px;
+            font-size: 0.74rem;
+        }
+
+        /* =====================================================================
+           10. PERSISTENT BOTTOM DOCK (4 TABS + COPYRIGHT)
+           ===================================================================== */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border-strong);
+        }
+
+        .bottom-nav {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            padding: 5px 8px;
+        }
+
+        .nav-tab {
+            min-height: 44px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            color: var(--text-muted);
+            font-size: 0.67rem;
+            font-weight: 800;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .nav-tab.active {
+            background: var(--accent-soft);
+            border-color: var(--border-strong);
+            color: var(--accent-bright);
+            font-weight: 900;
+        }
+        .nav-icon { font-size: 1.05rem; line-height: 1; }
+
+        .copyright-bar {
+            text-align: center;
+            padding: 3px 10px 5px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: var(--accent);
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-main);
+        }
+
+        /* =====================================================================
+           11. MODALS, TOAST & CONFETTI CANVAS
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(0, 0, 0, 0.76);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            padding: 16px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+        }
+
+        .toast {
+            position: fixed;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--accent);
+            color: var(--accent-bright);
+            padding: 7px 15px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 95;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas" class="hidden"></canvas>
+
+    <!-- Floating Exit Focus Mode Button -->
+    <button id="exitFocusFab" class="exit-focus-fab hidden" onclick="toggleFocusMode()">
+        <span>✕</span><span>إنهاء وضع التركيز</span>
+    </button>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="app-header hide-in-focus">
+        <div class="dedication-ribbon">
+            <div class="brand-title"><span>👑</span><span>الدومنة الملكية PRO</span></div>
+            <div class="dedication-badge"><span>✦</span><span>إلى مصطفى المعموري</span><span>✦</span></div>
+        </div>
+        <div class="header-bar">
+            <div style="display:flex;gap:5px;align-items:center;">
+                <button class="tool-btn" id="btnUndo" onclick="undoLastAction()" disabled><span>↩️</span><span>تراجع</span></button>
+                <button class="tool-btn" id="btnSound" onclick="toggleSound()"><span id="soundIcon">🔊</span></button>
+                <button class="tool-btn" onclick="toggleFocusMode()" title="وضع التركيز"><span>⛶</span><span>تركيز</span></button>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+                <button class="tool-btn danger" onclick="openConfirmModal('round')"><span>🔄</span><span>جديد</span></button>
+                <button class="tool-btn primary" onclick="handleInstallClick()"><span>📲</span><span>تثبيت</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container main-content">
+
+        <!-- ========================================================== -->
+        <!-- TAB 1: الطاولة والرادار (TABLE, DOUBLES, RADAR & ZOOM)     -->
+        <!-- ========================================================== -->
+        <section id="tabBoard">
+
+            <!-- 5-Pill Live Stats Strip -->
+            <div class="stats-strip hide-in-focus">
+                <div class="stat-pill">
+                    <div class="stat-label">الباقي</div>
+                    <div class="stat-val" id="statRem">28</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">النازل</div>
+                    <div class="stat-val" style="color:var(--text-muted)" id="statPlayed">0</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">بيدي</div>
+                    <div class="stat-val" style="color:var(--hand)" id="statHand">0</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">بيد الخصم</div>
+                    <div class="stat-val" style="color:var(--accent)" id="statOpp">28</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">نقاط الباقي</div>
+                    <div class="stat-val" id="statRemPips">168</div>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Quick Zoom / Fit-Screen Controls -->
+            <div class="lux-card">
+                <div class="mode-bar">
+                    <button id="modePlayed" class="mode-btn active-played" onclick="setMode('played')">⬇️ نازل</button>
+                    <button id="modeHand" class="mode-btn" onclick="setMode('hand')">✋ بيدي</button>
+                    <button id="modePass" class="mode-btn" onclick="setMode('pass')">🚫 طوفان</button>
+                </div>
+
+                <!-- Quick Size Presets + Toolbar -->
+                <div class="presets-row">
+                    <button id="presetFit" class="preset-pill" onclick="applySizePreset('fit')">📱 ملء الشاشة</button>
+                    <button id="presetSmall" class="preset-pill" onclick="applySizePreset('small')">صغير</button>
+                    <button id="presetNormal" class="preset-pill" onclick="applySizePreset('normal')">عتيادي</button>
+                    <button id="presetLarge" class="preset-pill" onclick="applySizePreset('large')">كبير</button>
+                    <button id="btnZoomPanel" class="tool-btn" style="min-height:32px;" onclick="toggleZoomPanel()">🔍 حجم</button>
+                    <button id="btnHidePlayed" class="tool-btn" style="min-height:32px;" onclick="toggleHidePlayed()">👁️</button>
+                    <button id="btnViewMode" class="tool-btn" style="min-height:32px;" onclick="toggleViewMode()">🔀</button>
+                </div>
+
+                <!-- Collapsible Fine-Grained Zoom & Columns Panel -->
+                <div id="zoomPanel" class="zoom-drawer hidden">
+                    <div class="slider-row">
+                        <span class="slider-label">حجم القطع:</span>
+                        <button class="step-btn" onclick="stepScale('tile', -0.05)">➖</button>
+                        <input id="tileScaleSlider" type="range" min="50" max="150" step="5" class="zoom-range" oninput="setTileScale(this.value / 100)">
+                        <button class="step-btn" onclick="stepScale('tile', 0.05)">➕</button>
+                        <span id="tileScalePct" class="zoom-pct">100%</span>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">حجم البولات:</span>
+                        <button class="step-btn" onclick="stepScale('double', -0.05)">➖</button>
+                        <input id="doubleScaleSlider" type="range" min="50" max="150" step="5" class="zoom-range" oninput="setDoubleScale(this.value / 100)">
+                        <button class="step-btn" onclick="stepScale('double', 0.05)">➕</button>
+                        <span id="doubleScalePct" class="zoom-pct">100%</span>
+                    </div>
+                    <div class="slider-row" style="justify-content:space-between;flex-wrap:wrap;">
+                        <span class="slider-label">عدد الأعمدة:</span>
+                        <div id="colSelector" style="display:flex;gap:5px;flex:1;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dedicated Doubles Bar (شريط البولات) -->
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>💎</span><span>البولات (الدبلات)</span></div>
+                    <div class="card-sub">البولات الباقية: <strong id="doublesRemBadge" style="color:var(--accent)">7/7</strong></div>
+                </div>
+                <div id="doublesStrip" class="doubles-strip"></div>
+            </div>
+
+            <!-- Iraqi Number Radar (رادار الأرقام العراقي) -->
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>📡</span><span>رادار الأرقام العراقي</span></div>
+                    <div class="card-sub" id="radarHint">اضغط على الرقم للفلترة</div>
+                </div>
+                <div id="radarGrid" class="radar-grid"></div>
+            </div>
+
+            <!-- Active Filter Pill -->
+            <div id="filterBanner" class="lux-card hidden" style="display:flex;align-items:center;justify-content:space-between;border-color:var(--accent);background:var(--accent-soft);padding:6px 10px;">
+                <span id="filterBannerText" style="font-size:0.76rem;font-weight:900;color:var(--accent-bright);"></span>
+                <button class="tool-btn primary" style="min-height:28px;" onclick="setSuitFilter('all')">عرض الكل ✕</button>
+            </div>
+
+            <!-- 28-Piece Domino Board -->
+            <div id="dominoBoard"></div>
+
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 2: المستشار الذكي (SMART ADVISOR & OPEN ENDS)          -->
+        <!-- ========================================================== -->
+        <section id="tabAdvisor" class="hidden">
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>🎯</span><span>محلل أطراف الطاولة المفتوحة</span></div>
+                    <div class="card-sub">تحليل فوري</div>
+                </div>
+                <div class="two-col" style="margin-bottom:10px;">
+                    <div>
+                        <label class="card-sub" style="display:block;margin-bottom:4px;color:var(--accent);">الطرف الأيمن</label>
+                        <select id="openEnd1" class="select-input" onchange="updateOpenEnds()"></select>
+                    </div>
+                    <div>
+                        <label class="card-sub" style="display:block;margin-bottom:4px;color:var(--accent);">الطرف الأيسر</label>
+                        <select id="openEnd2" class="select-input" onchange="updateOpenEnds()"></select>
+                    </div>
+                </div>
+                <div id="openEndsBreakdown"></div>
+            </div>
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title" style="color:var(--danger)"><span>💎</span><span>تنبيه البولات المعلقة</span></div>
+                    <div class="card-sub">خارج يدك</div>
+                </div>
+                <div id="suspendedDoublesBox"></div>
+            </div>
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>🔒</span><span>تحليل الخنك والسدة والطوفان</span></div>
+                    <button class="card-sub" style="text-decoration:underline;" onclick="clearPasses()">مسح الطوفان</button>
+                </div>
+                <div id="lockAnalysisBox"></div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 3: القيم والسدة (SCOREBOARD & SADDA CALCULATOR)        -->
+        <!-- ========================================================== -->
+        <section id="tabScoreboard" class="hidden">
+
+            <div class="lux-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <div class="card-title"><span>🏆</span><span>هدف القيم:</span></div>
+                <div id="targetPills" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="two-col two-col-resp" style="margin-bottom:9px;">
+                <!-- Team 1 -->
+                <div class="lux-card" style="margin-bottom:0;border-color:rgba(16,185,129,0.35);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <input id="team1Name" class="team-name-input" value="فريقنا" onchange="saveTeamNames()">
+                        <span id="team1Rem" class="card-sub"></span>
+                    </div>
+                    <div id="team1Score" class="score-big" style="color:var(--hand)">0</div>
+                    <div class="progress-track"><div id="team1Bar" class="progress-fill" style="width:0%;background:var(--hand)"></div></div>
+                    <div class="quick-pts-grid">
+                        <button class="pts-btn" onclick="addScore(1, 5)">+5</button>
+                        <button class="pts-btn" onclick="addScore(1, 10)">+10</button>
+                        <button class="pts-btn" onclick="addScore(1, 25)">+25</button>
+                    </div>
+                    <div style="display:flex;gap:5px;margin-bottom:6px;">
+                        <input id="team1Custom" type="number" min="1" class="num-input" placeholder="نقاط يدوية">
+                        <button class="tool-btn primary" onclick="addCustomScore(1)">إضافة</button>
+                    </div>
+                    <button class="tool-btn active" style="width:100%;" onclick="pullRemainingPoints(1)">
+                        📥 سحب نقاط الباقي (<span class="mirror-rem-pips">168</span>)
+                    </button>
+                </div>
+
+                <!-- Team 2 -->
+                <div class="lux-card" style="margin-bottom:0;border-color:rgba(239,68,68,0.35);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <input id="team2Name" class="team-name-input" value="الخصم" onchange="saveTeamNames()">
+                        <span id="team2Rem" class="card-sub"></span>
+                    </div>
+                    <div id="team2Score" class="score-big" style="color:var(--danger)">0</div>
+                    <div class="progress-track"><div id="team2Bar" class="progress-fill" style="width:0%;background:var(--danger)"></div></div>
+                    <div class="quick-pts-grid">
+                        <button class="pts-btn" onclick="addScore(2, 5)">+5</button>
+                        <button class="pts-btn" onclick="addScore(2, 10)">+10</button>
+                        <button class="pts-btn" onclick="addScore(2, 25)">+25</button>
+                    </div>
+                    <div style="display:flex;gap:5px;margin-bottom:6px;">
+                        <input id="team2Custom" type="number" min="1" class="num-input" placeholder="نقاط يدوية">
+                        <button class="tool-btn danger" onclick="addCustomScore(2)">إضافة</button>
+                    </div>
+                    <button class="tool-btn active" style="width:100%;" onclick="pullRemainingPoints(2)">
+                        📥 سحب نقاط الباقي (<span class="mirror-rem-pips">168</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smart Sadda Calculator -->
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>🔒</span><span>حاسبة السدة الذكية</span></div>
+                    <button id="saddaRuleBtn" class="tool-btn active" style="min-height:28px;" onclick="toggleSaddaRule()">فرق النقاط</button>
+                </div>
+                <div class="two-col" style="margin-bottom:8px;">
+                    <div>
+                        <label class="card-sub" style="display:block;margin-bottom:3px;color:var(--hand);">نقاط بيدي</label>
+                        <input id="saddaMyPips" type="number" min="0" class="num-input" value="0" oninput="previewSadda()">
+                    </div>
+                    <div>
+                        <label class="card-sub" style="display:block;margin-bottom:3px;color:var(--danger);">نقاط الخصم</label>
+                        <input id="saddaOppPips" type="number" min="0" class="num-input" value="0" oninput="previewSadda()">
+                    </div>
+                </div>
+                <div id="saddaPreview" class="advice-box"></div>
+                <button class="tool-btn primary" style="width:100%;min-height:40px;" onclick="applySaddaScore()">
+                    اعتماد نتيجة السدة وإضافتها للقيم 🏆
+                </button>
+            </div>
+
+            <!-- Round History -->
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>📜</span><span>سجل الجولات</span></div>
+                    <div style="display:flex;gap:5px;">
+                        <button class="tool-btn" style="min-height:28px;" onclick="deleteLastRound()">حذف آخر جولة</button>
+                        <button class="tool-btn danger" style="min-height:28px;" onclick="openConfirmModal('match')">قيم جديد 🔄</button>
+                    </div>
+                </div>
+                <div id="historyList"></div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 4: 🎨 المظهر (THEME, TILE STYLE & ZOOM STUDIO)         -->
+        <!-- ========================================================== -->
+        <section id="tabAppearance" class="hidden">
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>🎨</span><span>ثيمات الألوان الفاخرة</span></div>
+                    <div class="card-sub">حفظ تلقائي</div>
+                </div>
+                <div id="themeGrid" class="theme-grid"></div>
+            </div>
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>🎲</span><span>شكل قطع الدومنة</span></div>
+                </div>
+                <div id="tileStyleGrid" class="quick-pts-grid" style="margin-bottom:0;"></div>
+            </div>
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>🔍</span><span>التحكم بحجم القطع والبولات</span></div>
+                </div>
+                <div class="presets-row" style="margin-bottom:10px;">
+                    <button class="preset-pill studio-preset" data-p="fit" onclick="applySizePreset('fit')">📱 ملء الشاشة</button>
+                    <button class="preset-pill studio-preset" data-p="small" onclick="applySizePreset('small')">صغير</button>
+                    <button class="preset-pill studio-preset" data-p="normal" onclick="applySizePreset('normal')">عتيادي</button>
+                    <button class="preset-pill studio-preset" data-p="large" onclick="applySizePreset('large')">كبير</button>
+                </div>
+                <div class="slider-row" style="margin-bottom:8px;">
+                    <span class="slider-label">حجم القطع:</span>
+                    <button class="step-btn" onclick="stepScale('tile', -0.05)">➖</button>
+                    <input id="studioTileSlider" type="range" min="50" max="150" step="5" class="zoom-range" oninput="setTileScale(this.value / 100)">
+                    <button class="step-btn" onclick="stepScale('tile', 0.05)">➕</button>
+                    <span id="studioTilePct" class="zoom-pct">100%</span>
+                </div>
+                <div class="slider-row" style="margin-bottom:8px;">
+                    <span class="slider-label">حجم البولات:</span>
+                    <button class="step-btn" onclick="stepScale('double', -0.05)">➖</button>
+                    <input id="studioDoubleSlider" type="range" min="50" max="150" step="5" class="zoom-range" oninput="setDoubleScale(this.value / 100)">
+                    <button class="step-btn" onclick="stepScale('double', 0.05)">➕</button>
+                    <span id="studioDoublePct" class="zoom-pct">100%</span>
+                </div>
+                <div class="slider-row" style="justify-content:space-between;flex-wrap:wrap;">
+                    <span class="slider-label">عدد الأعمدة:</span>
+                    <div id="studioColSelector" style="display:flex;gap:5px;flex:1;"></div>
+                </div>
+            </div>
+
+            <div class="lux-card">
+                <div class="card-header">
+                    <div class="card-title"><span>⚙️</span><span>الصوت والاهتزاز والتثبيت</span></div>
+                </div>
+                <div class="two-col" style="margin-bottom:10px;">
+                    <button id="studioSoundBtn" class="tool-btn" style="min-height:40px;" onclick="toggleSound()">🔊 الصوت: يعمل</button>
+                    <button id="studioVibBtn" class="tool-btn" style="min-height:40px;" onclick="toggleVibration()">📳 الاهتزاز: يعمل</button>
+                </div>
+                <div class="advice-box success">
+                    <strong>📲 تثبيت التطبيق على الهاتف (يعمل بدون إنترنت):</strong><br>
+                    • <strong>أندرويد (Chrome):</strong> اضغط زر التثبيت أو قائمة المتصفح (⋮) ← الإضافة إلى الشاشة الرئيسية.<br>
+                    • <strong>آيفون (Safari):</strong> اضغط زر المشاركة (⬆️) ← إضافة إلى الصفحة الرئيسية.
+                </div>
+                <button class="tool-btn primary" style="width:100%;min-height:40px;" onclick="handleInstallClick()">📲 تثبيت التطبيق الآن</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== PERSISTENT BOTTOM NAV + FOOTER ==================== -->
+    <div class="bottom-dock">
+        <nav class="bottom-nav">
+            <button id="navBoard" class="nav-tab active" onclick="switchTab('board')">
+                <span class="nav-icon">🎲</span><span>الطاولة</span>
+            </button>
+            <button id="navAdvisor" class="nav-tab" onclick="switchTab('advisor')">
+                <span class="nav-icon">🧠</span><span>المستشار</span>
+            </button>
+            <button id="navScoreboard" class="nav-tab" onclick="switchTab('scoreboard')">
+                <span class="nav-icon">🏆</span><span>القيم</span>
+            </button>
+            <button id="navAppearance" class="nav-tab" onclick="switchTab('appearance')">
+                <span class="nav-icon">🎨</span><span>المظهر</span>
+            </button>
+        </nav>
+        <div class="copyright-bar">جميع الحقوق محفوظة © علي 777</div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirmModal" class="modal-backdrop hidden">
+        <div class="modal-box" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:4px;">⚠️</div>
+            <h3 id="confirmTitle" style="font-size:1rem;font-weight:900;margin-bottom:6px;">تأكيد</h3>
+            <p id="confirmDesc" class="card-sub" style="margin-bottom:14px;line-height:1.6;"></p>
+            <div class="two-col">
+                <button class="tool-btn" onclick="closeConfirmModal()">إلغاء</button>
+                <button id="confirmOkBtn" class="tool-btn danger" style="background:var(--danger);color:#fff;">نعم، متابعة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VICTORY MODAL ==================== -->
+    <div id="victoryModal" class="modal-backdrop hidden">
+        <div class="modal-box" style="text-align:center;border-color:var(--accent);">
+            <div style="font-size:2.8rem;margin-bottom:4px;">🏆</div>
+            <h3 id="victoryTitle" style="font-size:1.2rem;font-weight:900;color:var(--accent-bright);margin-bottom:6px;"></h3>
+            <p id="victorySub" class="card-sub" style="font-size:0.86rem;margin-bottom:14px;"></p>
+            <div class="two-col">
+                <button class="tool-btn" onclick="closeVictoryModal()">إغلاق</button>
+                <button class="tool-btn primary" onclick="closeVictoryModal(); openConfirmModal('match');">قيم جديد 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== iOS / PWA INSTALL MODAL ==================== -->
+    <div id="installModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInstallModal()">
+        <div class="modal-box">
+            <div class="card-header">
+                <div class="card-title"><span>📲</span><span>تثبيت حاسبة الدومنة الملكية PRO</span></div>
+                <button class="tool-btn" onclick="closeInstallModal()">✕</button>
+            </div>
+            <div class="advice-box success">
+                <strong>🤖 أندرويد (Chrome):</strong><br>
+                اضغط على النقاط الثلاث <strong>(⋮)</strong> أعلى المتصفح، ثم اختر <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.
+            </div>
+            <div class="advice-box">
+                <strong>🍎 آيفون (Safari):</strong><br>
+                اضغط على زر المشاركة <strong>(⬆️)</strong> أسفل الشاشة، ثم اختر <strong>"إضافة إلى الصفحة الرئيسية"</strong>.
+            </div>
+            <button class="tool-btn primary" style="width:100%;" onclick="closeInstallModal()">حسناً، فهمت!</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ==================== PURE VANILLA JAVASCRIPT ==================== -->
+    <script>
+        /* =====================================================================
+           1. DYNAMIC PWA MANIFEST & INSTALL HANDLER
+           ===================================================================== */
+        (function injectManifest() {
+            try {
+                const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23080B10' stroke='%23D4AF37' stroke-width='4'/%3E%3Crect x='30' y='14' width='60' height='92' rx='12' fill='%23131A26' stroke='%23D4AF37' stroke-width='3'/%3E%3Cline x1='36' y1='60' x2='84' y2='60' stroke='%23D4AF37' stroke-width='3'/%3E%3Ccircle cx='46' cy='28' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='28' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='50' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='50' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='70' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='70' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='46' cy='92' r='4.5' fill='%23F8FAFC'/%3E%3Ccircle cx='74' cy='92' r='4.5' fill='%23F8FAFC'/%3E%3C/svg%3E";
+                const manifest = {
+                    name: "حاسبة الدومنة الملكية PRO - علي 777",
+                    short_name: "الدومنة PRO",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#080B10",
+                    theme_color: "#080B10",
+                    dir: "rtl",
+                    lang: "ar",
+                    icons: [{ src: icon, sizes: "512x512", type: "image/svg+xml" }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(blob);
+                document.head.appendChild(link);
+            } catch (e) {}
+        })();
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function handleInstallClick() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+            } else {
+                document.getElementById('installModal').classList.remove('hidden');
+            }
+        }
+        function closeInstallModal() { document.getElementById('installModal').classList.add('hidden'); }
+
+        /* =====================================================================
+           2. DATA CONSTANTS (IRAQI DOMINOES 0-0 TO 6-6)
+           ===================================================================== */
+        const SUITS = {
+            6: { full: 'الشاش', short: 'شاش' },
+            5: { full: 'البيش', short: 'بيش' },
+            4: { full: 'الجهار', short: 'جهار' },
+            3: { full: 'السي', short: 'سي' },
+            2: { full: 'الدو', short: 'دو' },
+            1: { full: 'اليك', short: 'يك' },
+            0: { full: 'الأبيض', short: 'أبيض' }
+        };
+
+        const THEMES = [
+            { id: 'obsidian', name: 'الأسود الملكي', swatch: 'linear-gradient(135deg,#080B10 50%,#D4AF37 50%)', meta: '#080B10' },
+            { id: 'emerald',  name: 'طاولة الزمرد', swatch: 'linear-gradient(135deg,#051812 50%,#E5C158 50%)', meta: '#051812' },
+            { id: 'sapphire', name: 'الياقوت الليلي', swatch: 'linear-gradient(135deg,#060D1C 50%,#38BDF8 50%)', meta: '#060D1C' },
+            { id: 'burgundy', name: 'العنابي الفاخر', swatch: 'linear-gradient(135deg,#18070C 50%,#F59E0B 50%)', meta: '#18070C' },
+            { id: 'ivory',    name: 'العاجي النهاري', swatch: 'linear-gradient(135deg,#F4EFE6 50%,#B48216 50%)', meta: '#F4EFE6' }
+        ];
+
+        const TILE_STYLES = [
+            { id: 'ivory3d', name: 'عاجي ملكي 3D' },
+            { id: 'obsidian', name: 'أوبسيديان داكن' },
+            { id: 'colored', name: 'نقاط ملونة' }
+        ];
+
+        const PIP_MAP = {
+            0: [],
+            1: [4],
+            2: [0, 8],
+            3: [0, 4, 8],
+            4: [0, 2, 6, 8],
+            5: [0, 2, 4, 6, 8],
+            6: [0, 2, 3, 5, 6, 8]
+        };
+
+        const ALL_TILES = [];
+        for (let a = 6; a >= 0; a--) {
+            for (let b = a; b >= 0; b--) {
+                ALL_TILES.push({ id: `${a}-${b}`, a, b, sum: a + b, isDouble: a === b });
+            }
+        }
+
+        /* =====================================================================
+           3. STATE & LOCALSTORAGE AUTO-SAVE
+           ===================================================================== */
+        const STORAGE_KEY = 'royal_domino_pro_ali777_v4';
+        let state = {
+            tileStatus: {},
+            undoStack: [],
+            passes: [],
+            openEnd1: 6,
+            openEnd2: 5,
+            mode: 'played',        // 'played' | 'hand' | 'pass'
+            hidePlayed: false,
+            viewMode: 'grid',      // 'grid' | 'grouped'
+            suitFilter: 'all',
+            activeTab: 'board',
+            sound: true,
+            vibration: true,
+            theme: 'obsidian',
+            tileStyle: 'ivory3d',
+            sizePreset: 'normal',  // 'fit' | 'small' | 'normal' | 'large' | 'custom'
+            tileScale: 1.0,        // 0.5 to 1.5
+            doubleScale: 1.0,      // 0.5 to 1.5
+            gridCols: 'auto',      // 'auto' | 4 | 5 | 7
+            focusMode: false,
+            saddaRule: 'diff',     // 'diff' | 'loser'
+            scoreboard: {
+                team1Name: 'فريقنا',
+                team2Name: 'الخصم',
+                team1Score: 0,
+                team2Score: 0,
+                target: 100,       // 100 | 150 | 200 | 0 (مفتوح)
+                history: []
+            }
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    state = { ...state, ...p, scoreboard: { ...state.scoreboard, ...(p.scoreboard || {}) } };
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        /* =====================================================================
+           4. AUDIO & HAPTICS
+           ===================================================================== */
+        let audioCtx = null;
+        function playSound(type = 'clack') {
+            if (!state.sound) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                if (type === 'clack') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+                    gain.gain.setValueAtTime(0.32, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.052);
+                } else if (type === 'hand') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(700, now);
+                    osc.frequency.exponentialRampToValueAtTime(980, now + 0.055);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(170, now + 0.055);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+                }
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.075);
+            } catch (e) {}
+        }
+
+        function vibrate(ms = 12) {
+            if (state.vibration && navigator.vibrate) navigator.vibrate(ms);
+        }
+
+        function toggleSound() {
+            state.sound = !state.sound;
+            if (state.sound) playSound('hand');
+            saveState();
+            renderControls();
+            renderAppearance();
+        }
+
+        function toggleVibration() {
+            state.vibration = !state.vibration;
+            if (state.vibration) vibrate(18);
+            saveState();
+            renderAppearance();
+        }
+
+        /* =====================================================================
+           5. ADVANCED ZOOM, RESIZE & FIT-TO-SCREEN ENGINE
+           ===================================================================== */
+        function computeEffectiveCols() {
+            if (state.gridCols !== 'auto') return state.gridCols;
+            if (state.sizePreset === 'fit') return 7;
+            if (window.innerWidth >= 680) return 7;
+            if (state.tileScale <= 0.75) return 7;
+            if (state.tileScale <= 0.92) return 5;
+            return 4;
+        }
+
+        function applyScaleAndLayout() {
+            const root = document.documentElement;
+            const cols = computeEffectiveCols();
+            const isFit = state.sizePreset === 'fit';
+
+            let tScale = state.tileScale;
+            let dScale = state.doubleScale;
+
+            if (isFit) {
+                // Dynamically fit all 28 tiles (4 rows x 7 cols) + doubles + radar into viewport
+                const vh = window.innerHeight;
+                tScale = Math.max(0.5, Math.min(0.76, (vh - 280) / 560));
+                dScale = Math.max(0.55, Math.min(0.8, (vh - 280) / 540));
+            }
+
+            root.style.setProperty('--tile-scale', tScale.toFixed(2));
+            root.style.setProperty('--double-scale', dScale.toFixed(2));
+            root.style.setProperty('--grid-cols', cols);
+            root.style.setProperty('--board-gap', isFit ? '4px' : `${Math.round(7 * tScale)}px`);
+
+            document.body.classList.toggle('fit-screen-active', isFit);
+            document.body.classList.toggle('focus-mode', state.focusMode);
+            document.getElementById('exitFocusFab').classList.toggle('hidden', !state.focusMode);
+
+            // Sync sliders & percentage readouts
+            const tPct = Math.round(state.tileScale * 100);
+            const dPct = Math.round(state.doubleScale * 100);
+            ['tileScaleSlider', 'studioTileSlider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = tPct; });
+            ['doubleScaleSlider', 'studioDoubleSlider'].forEach(id => { const el = document.getElementById(id); if (el) el.value = dPct; });
+            ['tileScalePct', 'studioTilePct'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = tPct + '%'; });
+            ['doubleScalePct', 'studioDoublePct'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = dPct + '%'; });
+
+            // Sync preset pill active states
+            const map = { fit: 'presetFit', small: 'presetSmall', normal: 'presetNormal', large: 'presetLarge' };
+            Object.keys(map).forEach(k => {
+                const el = document.getElementById(map[k]);
+                if (el) el.classList.toggle('active', state.sizePreset === k);
+            });
+            document.querySelectorAll('.studio-preset').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.p === state.sizePreset);
+            });
+
+            renderColSelectors();
+        }
+
+        function applySizePreset(preset) {
+            state.sizePreset = preset;
+            if (preset === 'fit') {
+                state.tileScale = 0.65;
+                state.doubleScale = 0.7;
+                state.gridCols = 7;
+                showToast('وضع ملء الشاشة: جميع القطع الـ 28 أمامك 📱');
+            } else if (preset === 'small') {
+                state.tileScale = 0.75;
+                state.doubleScale = 0.8;
+                state.gridCols = 5;
+            } else if (preset === 'normal') {
+                state.tileScale = 1.0;
+                state.doubleScale = 1.0;
+                state.gridCols = 'auto';
+            } else if (preset === 'large') {
+                state.tileScale = 1.25;
+                state.doubleScale = 1.25;
+                state.gridCols = 4;
+            }
+            playSound('clack');
+            vibrate();
+            saveState();
+            applyScaleAndLayout();
+        }
+
+        function setTileScale(val) {
+            state.tileScale = Math.max(0.5, Math.min(1.5, parseFloat(val)));
+            state.sizePreset = 'custom';
+            saveState();
+            applyScaleAndLayout();
+        }
+
+        function setDoubleScale(val) {
+            state.doubleScale = Math.max(0.5, Math.min(1.5, parseFloat(val)));
+            state.sizePreset = 'custom';
+            saveState();
+            applyScaleAndLayout();
+        }
+
+        function stepScale(target, delta) {
+            if (target === 'tile') setTileScale((state.tileScale + delta).toFixed(2));
+            else setDoubleScale((state.doubleScale + delta).toFixed(2));
+            playSound('clack');
+        }
+
+        function setGridCols(cols) {
+            state.gridCols = cols;
+            if (state.sizePreset === 'fit' && cols !== 7) state.sizePreset = 'custom';
+            playSound('clack');
+            saveState();
+            applyScaleAndLayout();
+        }
+
+        function toggleZoomPanel() {
+            const p = document.getElementById('zoomPanel');
+            p.classList.toggle('hidden');
+            document.getElementById('btnZoomPanel').classList.toggle('active', !p.classList.contains('hidden'));
+        }
+
+        function toggleFocusMode() {
+            state.focusMode = !state.focusMode;
+            playSound('hand');
+            saveState();
+            applyScaleAndLayout();
+        }
+
+        function renderColSelectors() {
+            const opts = [
+                { v: 'auto', label: 'تلقائي' },
+                { v: 4, label: '4 أعمدة' },
+                { v: 5, label: '5 أعمدة' },
+                { v: 7, label: '7 أعمدة' }
+            ];
+            const html = opts.map(o => `
+                <button class="preset-pill ${state.gridCols === o.v ? 'active' : ''}" style="min-width:0;" onclick="setGridCols(${typeof o.v === 'string' ? `'${o.v}'` : o.v})">${o.label}</button>
+            `).join('');
+            ['colSelector', 'studioColSelector'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            });
+        }
+
+        window.addEventListener('resize', () => { applyScaleAndLayout(); });
+
+        /* =====================================================================
+           6. CORE STATS & GAMEPLAY INTERACTIONS
+           ===================================================================== */
+        function computeStats() {
+            let playedCount = 0, handCount = 0, handPips = 0, oppCount = 0, oppPips = 0;
+            let remDoubles = [], oppDoubles = [];
+            ALL_TILES.forEach(t => {
+                const st = state.tileStatus[t.id];
+                if (st === 'played') playedCount++;
+                else {
+                    if (t.isDouble) remDoubles.push(t);
+                    if (st === 'hand') { handCount++; handPips += t.sum; }
+                    else { oppCount++; oppPips += t.sum; if (t.isDouble) oppDoubles.push(t); }
+                }
+            });
+            return { playedCount, remCount: 28 - playedCount, remPips: handPips + oppPips, handCount, handPips, oppCount, oppPips, remDoubles, oppDoubles };
+        }
+
+        function handleTileTap(id) {
+            if (state.mode === 'pass') {
+                showToast('وضع الطوفان مفعل: اضغط على الأرقام في الرادار 🚫');
+                return;
+            }
+            const prev = state.tileStatus[id] || null;
+            const next = state.mode === 'played'
+                ? (prev === 'played' ? null : 'played')
+                : (prev === 'hand' ? null : 'hand');
+
+            state.undoStack.push({ id, prev });
+            if (state.undoStack.length > 60) state.undoStack.shift();
+
+            if (next === null) { delete state.tileStatus[id]; playSound('undo'); }
+            else { state.tileStatus[id] = next; playSound(next === 'played' ? 'clack' : 'hand'); }
+
+            vibrate();
+            saveState();
+            renderAll();
+        }
+
+        function handleRadarTap(n) {
+            if (state.mode === 'pass') {
+                const idx = state.passes.indexOf(n);
+                if (idx === -1) state.passes.push(n);
+                else state.passes.splice(idx, 1);
+                playSound('clack');
+                vibrate();
+                saveState();
+                renderRadar();
+                renderAdvisor();
+            } else {
+                setSuitFilter(n);
+            }
+        }
+
+        function undoLastAction() {
+            if (!state.undoStack.length) return;
+            const last = state.undoStack.pop();
+            if (last.prev === null) delete state.tileStatus[last.id];
+            else state.tileStatus[last.id] = last.prev;
+            playSound('undo');
+            vibrate();
+            saveState();
+            renderAll();
+        }
+
+        function setMode(m) {
+            state.mode = m;
+            saveState();
+            renderControls();
+        }
+
+        function toggleHidePlayed() {
+            state.hidePlayed = !state.hidePlayed;
+            saveState();
+            renderControls();
+            renderBoard();
+        }
+
+        function toggleViewMode() {
+            state.viewMode = state.viewMode === 'grid' ? 'grouped' : 'grid';
+            saveState();
+            renderControls();
+            renderBoard();
+        }
+
+        function setSuitFilter(val) {
+            state.suitFilter = (state.suitFilter === val && val !== 'all') ? 'all' : val;
+            saveState();
+            renderRadar();
+            renderBoard();
+        }
+
+        function clearPasses() {
+            state.passes = [];
+            saveState();
+            renderRadar();
+            renderAdvisor();
+            showToast('تم مسح سجل الطوفان');
+        }
+
+        /* =====================================================================
+           7. RENDER TAB 1 (STATS, CONTROLS, DOUBLES, RADAR, BOARD)
+           ===================================================================== */
+        function renderStats() {
+            const s = computeStats();
+            document.getElementById('statRem').textContent = s.remCount;
+            document.getElementById('statPlayed').textContent = s.playedCount;
+            document.getElementById('statHand').textContent = s.handCount;
+            document.getElementById('statOpp').textContent = s.oppCount;
+            document.getElementById('statRemPips').textContent = s.remPips;
+            document.getElementById('doublesRemBadge').textContent = `${s.remDoubles.length}/7`;
+
+            document.querySelectorAll('.mirror-rem-pips').forEach(el => el.textContent = s.remPips);
+            document.getElementById('saddaMyPips').value = s.handPips;
+            document.getElementById('saddaOppPips').value = s.oppPips;
+            previewSadda();
+        }
+
+        function renderControls() {
+            document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+            document.getElementById('btnUndo').disabled = state.undoStack.length === 0;
+            document.getElementById('modePlayed').className = `mode-btn ${state.mode === 'played' ? 'active-played' : ''}`;
+            document.getElementById('modeHand').className = `mode-btn ${state.mode === 'hand' ? 'active-hand' : ''}`;
+            document.getElementById('modePass').className = `mode-btn ${state.mode === 'pass' ? 'active-pass' : ''}`;
+            document.getElementById('btnHidePlayed').classList.toggle('active', state.hidePlayed);
+            document.getElementById('btnViewMode').classList.toggle('active', state.viewMode === 'grouped');
+            document.getElementById('radarHint').textContent = state.mode === 'pass'
+                ? 'اضغط لتسجيل طوفان الخصم 🚫'
+                : 'اضغط على الرقم للفلترة';
+        }
+
+        function pipGridHTML(val, cls = 'pip-grid') {
+            const active = PIP_MAP[val] || [];
+            let html = '';
+            for (let i = 0; i < 9; i++) html += active.includes(i) ? '<span class="pip"></span>' : '<span></span>';
+            return `<div class="${cls}" data-val="${val}">${html}</div>`;
+        }
+
+        function renderDoublesStrip() {
+            const doubles = ALL_TILES.filter(t => t.isDouble);
+            document.getElementById('doublesStrip').innerHTML = doubles.map(t => {
+                const st = state.tileStatus[t.id];
+                const cls = st === 'played' ? 'is-played' : (st === 'hand' ? 'is-hand' : '');
+                return `
+                    <button class="double-tile ${cls}" onclick="handleTileTap('${t.id}')" aria-label="بولة ${t.a}-${t.b}">
+                        ${pipGridHTML(t.a, 'double-pip-grid')}
+                        <div class="double-divider"></div>
+                        ${pipGridHTML(t.b, 'double-pip-grid')}
+                        <span class="double-label">${SUITS[t.a].short}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderRadar() {
+            const banner = document.getElementById('filterBanner');
+            if (typeof state.suitFilter === 'number') {
+                banner.classList.remove('hidden');
+                document.getElementById('filterBannerText').textContent = `عرض قطع ${SUITS[state.suitFilter].full} (${state.suitFilter}) فقط`;
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            let html = '';
+            for (let n = 6; n >= 0; n--) {
+                const tiles = ALL_TILES.filter(t => t.a === n || t.b === n);
+                const rem = tiles.filter(t => state.tileStatus[t.id] !== 'played').length;
+                const isPassed = state.passes.includes(n);
+                const pct = Math.round((rem / 7) * 100);
+                const barColor = rem === 0 ? 'var(--danger)' : (rem <= 2 ? 'var(--accent)' : 'var(--hand)');
+
+                let badge = `<span class="mini-badge badge-ok">${rem}</span>`;
+                if (rem === 0) badge = `<span class="mini-badge badge-burn">محروك 🔥</span>`;
+                else if (isPassed) badge = `<span class="mini-badge badge-pass">طاف 🚫</span>`;
+
+                html += `
+                    <button class="radar-card ${state.suitFilter === n ? 'selected' : ''} ${rem === 0 ? 'burned' : ''} ${isPassed ? 'passed' : ''}" onclick="handleRadarTap(${n})">
+                        <span class="radar-top">${SUITS[n].short}</span>
+                        <span class="radar-count">${rem}/7</span>
+                        <div class="radar-bar"><div class="radar-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+                        ${badge}
+                    </button>
+                `;
+            }
+            document.getElementById('radarGrid').innerHTML = html;
+        }
+
+        function tileHTML(t) {
+            const st = state.tileStatus[t.id];
+            const cls = ['domino-tile', st === 'played' ? 'is-played' : '', st === 'hand' ? 'is-hand' : '', t.isDouble ? 'is-double' : ''].join(' ');
+            const badge = st === 'hand' ? '<span class="tile-badge-hand">بيدي</span>' : (st === 'played' ? '<span class="tile-badge-played">✓</span>' : '');
+            return `
+                <button class="${cls}" onclick="handleTileTap('${t.id}')" aria-label="${t.a}-${t.b}">
+                    ${badge}
+                    <span class="tile-sum">${t.sum}</span>
+                    ${pipGridHTML(t.a)}
+                    <div class="tile-divider"></div>
+                    ${pipGridHTML(t.b)}
+                </button>
+            `;
+        }
+
+        function renderBoard() {
+            const container = document.getElementById('dominoBoard');
+            const filtered = ALL_TILES.filter(t => {
+                if (state.hidePlayed && state.tileStatus[t.id] === 'played') return false;
+                if (typeof state.suitFilter === 'number') return t.a === state.suitFilter || t.b === state.suitFilter;
+                return true;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="lux-card" style="text-align:center;padding:24px;color:var(--text-muted);font-weight:800;">لا توجد قطع متبقية في هذا العرض ✨</div>`;
+                return;
+            }
+
+            if (state.viewMode === 'grouped' && state.suitFilter === 'all') {
+                let html = '';
+                for (let n = 6; n >= 0; n--) {
+                    const grp = filtered.filter(t => t.a === n);
+                    if (!grp.length) continue;
+                    html += `
+                        <div class="suit-group">
+                            <div class="suit-group-header">
+                                <span>مجموعة ${SUITS[n].full} (${n})</span>
+                                <span class="card-sub">${grp.length} قطع</span>
+                            </div>
+                            <div class="board-grid">${grp.map(tileHTML).join('')}</div>
+                        </div>
+                    `;
+                }
+                container.innerHTML = html;
+            } else {
+                container.innerHTML = `<div class="board-grid">${filtered.map(tileHTML).join('')}</div>`;
+            }
+        }
+
+        /* =====================================================================
+           8. RENDER TAB 2 (SMART ADVISOR & OPEN ENDS)
+           ===================================================================== */
+        function initOpenEndSelects() {
+            const opts = [6, 5, 4, 3, 2, 1, 0].map(n => `<option value="${n}">${SUITS[n].full} (${n})</option>`).join('');
+            document.getElementById('openEnd1').innerHTML = opts;
+            document.getElementById('openEnd2').innerHTML = opts;
+            document.getElementById('openEnd1').value = state.openEnd1;
+            document.getElementById('openEnd2').value = state.openEnd2;
+        }
+
+        function updateOpenEnds() {
+            state.openEnd1 = parseInt(document.getElementById('openEnd1').value, 10);
+            state.openEnd2 = parseInt(document.getElementById('openEnd2').value, 10);
+            saveState();
+            renderAdvisor();
+        }
+
+        function renderAdvisor() {
+            const e1 = state.openEnd1, e2 = state.openEnd2;
+            const unplayed = ALL_TILES.filter(t => state.tileStatus[t.id] !== 'played');
+
+            function analyzeEnd(val, label) {
+                const handM = unplayed.filter(t => state.tileStatus[t.id] === 'hand' && (t.a === val || t.b === val));
+                const oppM = unplayed.filter(t => !state.tileStatus[t.id] && (t.a === val || t.b === val));
+                const totalOpp = unplayed.filter(t => !state.tileStatus[t.id]).length;
+                const prob = totalOpp > 0 ? Math.min(99, Math.round((oppM.length / totalOpp) * 100)) : 0;
+                return `
+                    <div class="advice-box">
+                        <strong>${label}: ${SUITS[val].full} (${val})</strong> — احتمال وجوده عند الخصم: <strong style="color:var(--accent)">${prob}%</strong><br>
+                        <span style="color:var(--hand)">✋ بيدك (${handM.length}):</span> ${handM.length ? handM.map(t => `<span class="pill-chip">${t.a}-${t.b}</span>`).join('') : 'لا يوجد'}<br>
+                        <span style="color:var(--danger)">🎯 محتمل بيد الخصم (${oppM.length}):</span> ${oppM.length ? oppM.map(t => `<span class="pill-chip">${t.a}-${t.b}</span>`).join('') : 'لا يوجد (مخنوك!)'}
+                    </div>
+                `;
+            }
+
+            document.getElementById('openEndsBreakdown').innerHTML = analyzeEnd(e1, 'الطرف الأيمن') + analyzeEnd(e2, 'الطرف الأيسر');
+
+            // Suspended Doubles Alert
+            const highOppDoubles = ALL_TILES.filter(t => t.isDouble && t.a >= 4 && !state.tileStatus[t.id]);
+            const allOppDoubles = ALL_TILES.filter(t => t.isDouble && !state.tileStatus[t.id]);
+            document.getElementById('suspendedDoublesBox').innerHTML = allOppDoubles.length
+                ? `<div class="advice-box ${highOppDoubles.length ? 'danger' : ''}">
+                    ${highOppDoubles.length ? '⚠️ <strong>بولات ثقيلة معلقة خارج يدك:</strong><br>' : '💎 <strong>بولات متبقية خارج يدك:</strong><br>'}
+                    ${allOppDoubles.map(t => `<span class="pill-chip" style="border-color:${t.a >= 4 ? 'var(--danger)' : 'var(--accent)'}">${t.a}-${t.b} (${t.sum}ن)</span>`).join('')}
+                   </div>`
+                : `<div class="advice-box success">✅ ممتاز! لا توجد أي بولات معلقة خارج يدك.</div>`;
+
+            // Lock / Sadda Opportunity Analyzer
+            const oppTotalMatch = unplayed.filter(t => !state.tileStatus[t.id] && (t.a === e1 || t.b === e1 || t.a === e2 || t.b === e2));
+            let lockHtml = '';
+            if (oppTotalMatch.length === 0) {
+                lockHtml += `<div class="advice-box success">🔒 <strong>فرصة سدة / خنك 100%!</strong> لا توجد أي قطعة متبقية خارج يدك تطابق الطرفين.</div>`;
+            }
+            if (state.passes.length) {
+                const attackSuits = state.passes.filter(n => unplayed.some(t => state.tileStatus[t.id] === 'hand' && (t.a === n || t.b === n)));
+                lockHtml += `
+                    <div class="advice-box success">
+                        <strong>🚫 الأرقام التي طاف عليها الخصم:</strong> ${state.passes.map(n => SUITS[n].full).join('، ')}<br>
+                        <strong>⚔️ أفضل أرقام للضغط والخنك من يدك:</strong> ${attackSuits.length ? attackSuits.map(n => SUITS[n].full).join('، ') : 'حدد قطعك بـ "بيدي" لعرض التوصية'}
+                    </div>
+                `;
+            } else {
+                lockHtml += `<div class="advice-box">فعّل وضع <strong>🚫 طوفان</strong> من تبويب الطاولة واضغط على الأرقام التي طاف عليها الخصم ليقترح لك المستشار أفضل خطة للخنك والسدة.</div>`;
+            }
+            document.getElementById('lockAnalysisBox').innerHTML = lockHtml;
+        }
+
+        /* =====================================================================
+           9. RENDER TAB 3 (SCOREBOARD, SADDA & CONFETTI)
+           ===================================================================== */
+        function renderScoreboard() {
+            const sb = state.scoreboard;
+            document.getElementById('team1Name').value = sb.team1Name;
+            document.getElementById('team2Name').value = sb.team2Name;
+            document.getElementById('team1Score').textContent = sb.team1Score;
+            document.getElementById('team2Score').textContent = sb.team2Score;
+
+            document.getElementById('team1Rem').textContent = sb.target === 0 ? 'مفتوح' : (sb.team1Score >= sb.target ? 'فائز 🏆' : `باقي ${sb.target - sb.team1Score}`);
+            document.getElementById('team2Rem').textContent = sb.target === 0 ? 'مفتوح' : (sb.team2Score >= sb.target ? 'فائز 🏆' : `باقي ${sb.target - sb.team2Score}`);
+            document.getElementById('team1Bar').style.width = sb.target ? Math.min(100, (sb.team1Score / sb.target) * 100) + '%' : '100%';
+            document.getElementById('team2Bar').style.width = sb.target ? Math.min(100, (sb.team2Score / sb.target) * 100) + '%' : '100%';
+
+            const targets = [{ v: 100, l: '100' }, { v: 150, l: '150' }, { v: 200, l: '200' }, { v: 0, l: 'مفتوح' }];
+            document.getElementById('targetPills').innerHTML = targets.map(t => `
+                <button class="tool-btn ${sb.target === t.v ? 'primary' : ''}" style="min-height:28px;" onclick="setTarget(${t.v})">${t.l}</button>
+            `).join('');
+
+            document.getElementById('saddaRuleBtn').textContent = state.saddaRule === 'diff' ? 'القاعدة: فرق النقاط' : 'القاعدة: نقاط الخاسر';
+
+            const hist = document.getElementById('historyList');
+            hist.innerHTML = !sb.history.length
+                ? `<p class="card-sub" style="text-align:center;padding:10px;">لا توجد جولات مسجلة بعد.</p>`
+                : sb.history.map((h, i) => `
+                    <div class="history-row">
+                        <div>
+                            <span style="color:var(--text-muted);font-weight:800;">#${sb.history.length - i}</span>
+                            <strong style="color:${h.team === 1 ? 'var(--hand)' : 'var(--danger)'};margin:0 6px;">${h.team === 1 ? sb.team1Name : sb.team2Name}</strong>
+                            <span class="pill-chip" style="color:var(--accent-bright);">+${h.points}</span>
+                            <span class="card-sub">${h.time || ''}</span>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function saveTeamNames() {
+            state.scoreboard.team1Name = document.getElementById('team1Name').value.trim() || 'فريقنا';
+            state.scoreboard.team2Name = document.getElementById('team2Name').value.trim() || 'الخصم';
+            saveState();
+            renderScoreboard();
+        }
+
+        function setTarget(v) { state.scoreboard.target = v; saveState(); renderScoreboard(); }
+
+        function addScore(team, pts) {
+            if (!pts || pts <= 0) return;
+            const prevWon = state.scoreboard.target > 0 && (state.scoreboard.team1Score >= state.scoreboard.target || state.scoreboard.team2Score >= state.scoreboard.target);
+            if (team === 1) state.scoreboard.team1Score += pts;
+            else state.scoreboard.team2Score += pts;
+            const time = new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+            state.scoreboard.history.unshift({ id: Date.now() + '', team, points: pts, time });
+            playSound('hand');
+            vibrate(18);
+            saveState();
+            renderScoreboard();
+
+            const nowWon = state.scoreboard.target > 0 && (state.scoreboard.team1Score >= state.scoreboard.target || state.scoreboard.team2Score >= state.scoreboard.target);
+            if (!prevWon && nowWon) {
+                const winner = state.scoreboard.team1Score >= state.scoreboard.target ? state.scoreboard.team1Name : state.scoreboard.team2Name;
+                showVictory(winner);
+            }
+        }
+
+        function addCustomScore(team) {
+            const el = document.getElementById(team === 1 ? 'team1Custom' : 'team2Custom');
+            const v = parseInt(el.value, 10);
+            if (!isNaN(v) && v > 0) { addScore(team, v); el.value = ''; }
+        }
+
+        function pullRemainingPoints(team) {
+            const pts = computeStats().remPips;
+            if (pts <= 0) { showToast('لا توجد نقاط متبقية!'); return; }
+            addScore(team, pts);
+            showToast(`تم سحب +${pts} نقطة بنجاح 📥`);
+        }
+
+        function deleteLastRound() {
+            if (!state.scoreboard.history.length) return;
+            const last = state.scoreboard.history.shift();
+            if (last.team === 1) state.scoreboard.team1Score = Math.max(0, state.scoreboard.team1Score - last.points);
+            else state.scoreboard.team2Score = Math.max(0, state.scoreboard.team2Score - last.points);
+            saveState();
+            renderScoreboard();
+            showToast('تم حذف آخر جولة');
+        }
+
+        function toggleSaddaRule() {
+            state.saddaRule = state.saddaRule === 'diff' ? 'loser' : 'diff';
+            saveState();
+            renderScoreboard();
+            previewSadda();
+        }
+
+        function previewSadda() {
+            const my = parseInt(document.getElementById('saddaMyPips').value, 10) || 0;
+            const opp = parseInt(document.getElementById('saddaOppPips').value, 10) || 0;
+            const el = document.getElementById('saddaPreview');
+            if (my < opp) {
+                const award = state.saddaRule === 'diff' ? (opp - my) : opp;
+                el.className = 'advice-box success';
+                el.innerHTML = `🏆 الفائز بالسدة: <strong>${state.scoreboard.team1Name}</strong> — النقاط: <strong>+${award}</strong>`;
+            } else if (opp < my) {
+                const award = state.saddaRule === 'diff' ? (my - opp) : my;
+                el.className = 'advice-box danger';
+                el.innerHTML = `⚠️ الفائز بالسدة: <strong>${state.scoreboard.team2Name}</strong> — النقاط: <strong>+${award}</strong>`;
+            } else {
+                el.className = 'advice-box';
+                el.innerHTML = `⚖️ تعادل بالسدة (${my} مقابل ${opp}) — لا تضاف نقاط.`;
+            }
+        }
+
+        function applySaddaScore() {
+            const my = parseInt(document.getElementById('saddaMyPips').value, 10) || 0;
+            const opp = parseInt(document.getElementById('saddaOppPips').value, 10) || 0;
+            if (my < opp) {
+                const award = state.saddaRule === 'diff' ? (opp - my) : opp;
+                addScore(1, award);
+                showToast(`مبروك! +${award} نقطة لفريقك 🏆`);
+            } else if (opp < my) {
+                const award = state.saddaRule === 'diff' ? (my - opp) : my;
+                addScore(2, award);
+                showToast(`+${award} نقطة للخصم`);
+            } else {
+                showToast('تعادل بالسدة!');
+            }
+        }
+
+        /* =====================================================================
+           10. RENDER TAB 4 (THEME & TILE STYLE STUDIO)
+           ===================================================================== */
+        function applyThemeAndStyle() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            document.documentElement.setAttribute('data-tile-style', state.tileStyle);
+            const t = THEMES.find(x => x.id === state.theme) || THEMES[0];
+            document.getElementById('metaThemeColor').setAttribute('content', t.meta);
+        }
+
+        function setTheme(id) {
+            state.theme = id;
+            applyThemeAndStyle();
+            saveState();
+            renderAppearance();
+            playSound('hand');
+        }
+
+        function setTileStyle(id) {
+            state.tileStyle = id;
+            applyThemeAndStyle();
+            saveState();
+            renderAppearance();
+            playSound('clack');
+        }
+
+        function renderAppearance() {
+            document.getElementById('themeGrid').innerHTML = THEMES.map(t => `
+                <button class="theme-card ${state.theme === t.id ? 'active' : ''}" onclick="setTheme('${t.id}')">
+                    <span class="swatch" style="background:${t.swatch}"></span>
+                    <span>${t.name}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('tileStyleGrid').innerHTML = TILE_STYLES.map(s => `
+                <button class="tool-btn ${state.tileStyle === s.id ? 'primary' : ''}" style="min-height:38px;" onclick="setTileStyle('${s.id}')">${s.name}</button>
+            `).join('');
+
+            document.getElementById('studioSoundBtn').textContent = state.sound ? '🔊 الصوت: يعمل' : '🔇 الصوت: صامت';
+            document.getElementById('studioVibBtn').textContent = state.vibration ? '📳 الاهتزاز: يعمل' : '📴 الاهتزاز: متوقف';
+        }
+
+        /* =====================================================================
+           11. NAVIGATION, MODALS, TOAST & CONFETTI
+           ===================================================================== */
+        function switchTab(tab) {
+            state.activeTab = tab;
+            const map = {
+                board: ['tabBoard', 'navBoard'],
+                advisor: ['tabAdvisor', 'navAdvisor'],
+                scoreboard: ['tabScoreboard', 'navScoreboard'],
+                appearance: ['tabAppearance', 'navAppearance']
+            };
+            Object.keys(map).forEach(k => {
+                document.getElementById(map[k][0]).classList.toggle('hidden', k !== tab);
+                document.getElementById(map[k][1]).classList.toggle('active', k === tab);
+            });
+            saveState();
+        }
+
+        let confirmType = null;
+        function openConfirmModal(type) {
+            confirmType = type;
+            document.getElementById('confirmTitle').textContent = type === 'round' ? 'بدء جولة جديدة' : 'بدء قيم جديد';
+            document.getElementById('confirmDesc').textContent = type === 'round'
+                ? 'سيتم إعادة جميع القطع الـ 28 ومسح الطوفان لبدء جولة جديدة.'
+                : 'سيتم تصفير نقاط الفريقين وسجل الجولات بالكامل.';
+            document.getElementById('confirmOkBtn').onclick = executeConfirm;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+        function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+
+        function executeConfirm() {
+            if (confirmType === 'round') {
+                state.tileStatus = {};
+                state.undoStack = [];
+                state.passes = [];
+                state.suitFilter = 'all';
+                showToast('تم تصفير الجولة بنجاح 🎲');
+            } else {
+                state.scoreboard.team1Score = 0;
+                state.scoreboard.team2Score = 0;
+                state.scoreboard.history = [];
+                showToast('تم بدء قيم جديد 🏆');
+            }
+            closeConfirmModal();
+            saveState();
+            renderAll();
+        }
+
+        function showVictory(winner) {
+            document.getElementById('victoryTitle').textContent = `مبروك الفوز لـ ${winner}!`;
+            document.getElementById('victorySub').textContent = `النتيجة النهائية: ${state.scoreboard.team1Score} - ${state.scoreboard.team2Score}`;
+            document.getElementById('victoryModal').classList.remove('hidden');
+            launchConfetti();
+        }
+        function closeVictoryModal() { document.getElementById('victoryModal').classList.add('hidden'); }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#D4AF37', '#10B981', '#FDE68A', '#38BDF8', '#EF4444'];
+            const pieces = Array.from({ length: 85 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height * 0.5,
+                w: 7 + Math.random() * 6,
+                h: 7 + Math.random() * 6,
+                vy: 2.5 + Math.random() * 4,
+                vx: (Math.random() - 0.5) * 3,
+                rot: Math.random() * 360,
+                vrot: (Math.random() - 0.5) * 10,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+            let frames = 0;
+            function tick() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                if (++frames < 180) requestAnimationFrame(tick);
+                else canvas.classList.add('hidden');
+            }
+            tick();
+        }
+
+        function renderAll() {
+            renderStats();
+            renderControls();
+            renderDoublesStrip();
+            renderRadar();
+            renderBoard();
+            renderAdvisor();
+            renderScoreboard();
+            renderAppearance();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            applyThemeAndStyle();
+            applyScaleAndLayout();
+            initOpenEndSelects();
+            switchTab(state.activeTab || 'board');
+            renderAll();
+        });
+    </script>
+</body>
+</html>
