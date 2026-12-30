@@ -210,6 +210,9 @@
         body.fit-screen-active .radar-top { font-size: 0.64rem; }
         body.fit-screen-active .mini-badge { font-size: 0.52rem; padding: 0 3px; }
         body.fit-screen-active .main-content { padding-top: 5px; }
+        body.fit-screen-active .suit-group { margin-bottom: 3px; }
+        body.fit-screen-active .suit-group-header { padding: 1px 6px; margin-bottom: 2px; font-size: 0.64rem; border-radius: 6px; }
+        body.fit-screen-active .domino-tile { padding: 2px 2px; gap: 2px; }
 
         /* Floating Exit Focus Button */
         .exit-focus-fab {
@@ -504,6 +507,7 @@
         }
 
         .double-pip-grid {
+            direction: ltr;
             width: calc(24px * var(--double-scale));
             height: calc(24px * var(--double-scale));
             max-width: 100%;
@@ -579,16 +583,40 @@
             gap: var(--board-gap);
         }
 
-        .suit-group { margin-bottom: 10px; }
+        .suit-group { margin-bottom: 7px; }
         .suit-group-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 3px 8px;
-            margin-bottom: 6px;
+            padding: 3px 9px;
+            margin-bottom: 4px;
+            background: var(--accent-soft);
             border-right: 3px solid var(--accent);
-            font-size: 0.76rem;
+            border-radius: 8px;
+            font-size: 0.74rem;
             font-weight: 900;
+            transition: opacity 0.2s ease;
+        }
+        .suit-group-header.is-complete { opacity: 0.5; }
+        .suit-group-title { display: inline-flex; align-items: center; gap: 4px; }
+
+        @media (max-width: 500px) {
+            .board-grid[data-cols="7"] .domino-tile {
+                padding: calc(4px * var(--tile-scale)) calc(2px * var(--tile-scale));
+                border-radius: calc(8px * var(--tile-scale));
+            }
+            .board-grid[data-cols="7"] .pip-grid {
+                padding: 1px;
+            }
+            .board-grid[data-cols="7"] .tile-sum {
+                font-size: 0.46rem;
+                bottom: 1px;
+                left: 2px;
+            }
+            .board-grid[data-cols="7"] .tile-badge-hand {
+                font-size: 0.48rem;
+                padding: 1px 3px;
+            }
         }
 
         .domino-tile {
@@ -670,6 +698,7 @@
         }
 
         .pip-grid {
+            direction: ltr;
             width: min(100%, calc(42px * var(--tile-scale)));
             aspect-ratio: 1 / 1;
             display: grid;
@@ -1018,8 +1047,8 @@
                     <button id="presetNormal" class="preset-pill" onclick="applySizePreset('normal')">عتيادي</button>
                     <button id="presetLarge" class="preset-pill" onclick="applySizePreset('large')">كبير</button>
                     <button id="btnZoomPanel" class="tool-btn" style="min-height:32px;" onclick="toggleZoomPanel()">🔍 حجم</button>
-                    <button id="btnHidePlayed" class="tool-btn" style="min-height:32px;" onclick="toggleHidePlayed()">👁️</button>
-                    <button id="btnViewMode" class="tool-btn" style="min-height:32px;" onclick="toggleViewMode()">🔀</button>
+                    <button id="btnHidePlayed" class="tool-btn" style="min-height:32px;" onclick="toggleHidePlayed()" title="إخفاء أو إظهار القطع النازلة">👁️</button>
+                    <button id="btnViewMode" class="tool-btn active" style="min-height:32px;" onclick="toggleViewMode()" title="تبديل العرض بين السرة والشبكة">≡ سرة</button>
                 </div>
 
                 <!-- Collapsible Fine-Grained Zoom & Columns Panel -->
@@ -1390,13 +1419,13 @@
            2. DATA CONSTANTS (IRAQI DOMINOES 0-0 TO 6-6)
            ===================================================================== */
         const SUITS = {
-            6: { full: 'الشاش', short: 'شاش' },
-            5: { full: 'البيش', short: 'بيش' },
-            4: { full: 'الجهار', short: 'جهار' },
-            3: { full: 'السي', short: 'سي' },
-            2: { full: 'الدو', short: 'دو' },
+            0: { full: 'الأبيض', short: 'أبيض' },
             1: { full: 'اليك', short: 'يك' },
-            0: { full: 'الأبيض', short: 'أبيض' }
+            2: { full: 'الدو', short: 'دو' },
+            3: { full: 'السي', short: 'سي' },
+            4: { full: 'الجهار', short: 'جهار' },
+            5: { full: 'البيش', short: 'بيش' },
+            6: { full: 'الشاش', short: 'شاش' }
         };
 
         const THEMES = [
@@ -1424,8 +1453,8 @@
         };
 
         const ALL_TILES = [];
-        for (let a = 6; a >= 0; a--) {
-            for (let b = a; b >= 0; b--) {
+        for (let a = 0; a <= 6; a++) {
+            for (let b = a; b <= 6; b++) {
                 ALL_TILES.push({ id: `${a}-${b}`, a, b, sum: a + b, isDouble: a === b });
             }
         }
@@ -1433,16 +1462,17 @@
         /* =====================================================================
            3. STATE & LOCALSTORAGE AUTO-SAVE
            ===================================================================== */
-        const STORAGE_KEY = 'royal_domino_pro_ali777_v4';
+        const STORAGE_KEY = 'royal_domino_pro_ali777_v5';
+        const PREV_STORAGE_KEY = 'royal_domino_pro_ali777_v4';
         let state = {
             tileStatus: {},
             undoStack: [],
             passes: [],
-            openEnd1: 6,
-            openEnd2: 5,
+            openEnd1: 0,
+            openEnd2: 1,
             mode: 'played',        // 'played' | 'hand' | 'pass'
             hidePlayed: false,
-            viewMode: 'grid',      // 'grid' | 'grouped'
+            viewMode: 'grouped',   // 'grouped' (بالسرة) | 'grid' (شبكة)
             suitFilter: 'all',
             activeTab: 'board',
             sound: true,
@@ -1465,12 +1495,42 @@
             }
         };
 
+        function normalizeTileId(id) {
+            if (typeof id !== 'string' || !id.includes('-')) return id;
+            const [x, y] = id.split('-').map(Number);
+            if (Number.isNaN(x) || Number.isNaN(y)) return id;
+            return `${Math.min(x, y)}-${Math.max(x, y)}`;
+        }
+
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const p = JSON.parse(raw);
                     state = { ...state, ...p, scoreboard: { ...state.scoreboard, ...(p.scoreboard || {}) } };
+                    return;
+                }
+                const oldRaw = localStorage.getItem(PREV_STORAGE_KEY);
+                if (oldRaw) {
+                    const p = JSON.parse(oldRaw);
+                    const migratedStatus = {};
+                    if (p.tileStatus && typeof p.tileStatus === 'object') {
+                        Object.keys(p.tileStatus).forEach(k => {
+                            migratedStatus[normalizeTileId(k)] = p.tileStatus[k];
+                        });
+                    }
+                    const migratedUndo = Array.isArray(p.undoStack)
+                        ? p.undoStack.map(u => ({ ...u, id: normalizeTileId(u.id) }))
+                        : [];
+                    state = {
+                        ...state,
+                        ...p,
+                        tileStatus: migratedStatus,
+                        undoStack: migratedUndo,
+                        viewMode: 'grouped',
+                        gridCols: 'auto',
+                        scoreboard: { ...state.scoreboard, ...(p.scoreboard || {}) }
+                    };
                 }
             } catch (e) {}
         }
@@ -1542,6 +1602,7 @@
         function computeEffectiveCols() {
             if (state.gridCols !== 'auto') return state.gridCols;
             if (state.sizePreset === 'fit') return 7;
+            if (state.viewMode === 'grouped' && state.tileScale <= 1.05) return 7;
             if (window.innerWidth >= 680) return 7;
             if (state.tileScale <= 0.75) return 7;
             if (state.tileScale <= 0.92) return 5;
@@ -1557,16 +1618,26 @@
             let dScale = state.doubleScale;
 
             if (isFit) {
-                // Dynamically fit all 28 tiles (4 rows x 7 cols) + doubles + radar into viewport
                 const vh = window.innerHeight;
-                tScale = Math.max(0.5, Math.min(0.76, (vh - 280) / 560));
-                dScale = Math.max(0.55, Math.min(0.8, (vh - 280) / 540));
+                if (state.viewMode === 'grouped') {
+                    // Fit all 7 suit rows + compact headers + doubles + radar into viewport
+                    tScale = Math.max(0.46, Math.min(0.68, (vh - 340) / 680));
+                    dScale = Math.max(0.5, Math.min(0.72, (vh - 330) / 620));
+                } else {
+                    tScale = Math.max(0.5, Math.min(0.76, (vh - 280) / 560));
+                    dScale = Math.max(0.55, Math.min(0.8, (vh - 280) / 540));
+                }
             }
+
+            const gapPx = (isFit || (cols >= 7 && window.innerWidth < 500))
+                ? '4px'
+                : `${Math.round(7 * tScale)}px`;
 
             root.style.setProperty('--tile-scale', tScale.toFixed(2));
             root.style.setProperty('--double-scale', dScale.toFixed(2));
             root.style.setProperty('--grid-cols', cols);
-            root.style.setProperty('--board-gap', isFit ? '4px' : `${Math.round(7 * tScale)}px`);
+            root.style.setProperty('--board-gap', gapPx);
+            document.querySelectorAll('.board-grid').forEach(el => { el.dataset.cols = cols; });
 
             document.body.classList.toggle('fit-screen-active', isFit);
             document.body.classList.toggle('focus-mode', state.focusMode);
@@ -1603,7 +1674,7 @@
             } else if (preset === 'small') {
                 state.tileScale = 0.75;
                 state.doubleScale = 0.8;
-                state.gridCols = 5;
+                state.gridCols = state.viewMode === 'grouped' ? 7 : 5;
             } else if (preset === 'normal') {
                 state.tileScale = 1.0;
                 state.doubleScale = 1.0;
@@ -1758,9 +1829,14 @@
 
         function toggleViewMode() {
             state.viewMode = state.viewMode === 'grid' ? 'grouped' : 'grid';
+            playSound('clack');
             saveState();
+            applyScaleAndLayout();
             renderControls();
             renderBoard();
+            showToast(state.viewMode === 'grouped'
+                ? 'عرض السرة: من الأبيض للشاش كل رقم بسطر'
+                : 'عرض الشبكة: مرتبة من الأبيض للشاش');
         }
 
         function setSuitFilter(val) {
@@ -1803,7 +1879,9 @@
             document.getElementById('modeHand').className = `mode-btn ${state.mode === 'hand' ? 'active-hand' : ''}`;
             document.getElementById('modePass').className = `mode-btn ${state.mode === 'pass' ? 'active-pass' : ''}`;
             document.getElementById('btnHidePlayed').classList.toggle('active', state.hidePlayed);
-            document.getElementById('btnViewMode').classList.toggle('active', state.viewMode === 'grouped');
+            const vmBtn = document.getElementById('btnViewMode');
+            vmBtn.classList.toggle('active', state.viewMode === 'grouped');
+            vmBtn.textContent = state.viewMode === 'grouped' ? '≡ سرة' : '▦ شبكة';
             document.getElementById('radarHint').textContent = state.mode === 'pass'
                 ? 'اضغط لتسجيل طوفان الخصم 🚫'
                 : 'اضغط على الرقم للفلترة';
@@ -1842,7 +1920,7 @@
             }
 
             let html = '';
-            for (let n = 6; n >= 0; n--) {
+            for (let n = 0; n <= 6; n++) {
                 const tiles = ALL_TILES.filter(t => t.a === n || t.b === n);
                 const rem = tiles.filter(t => state.tileStatus[t.id] !== 'played').length;
                 const isPassed = state.passes.includes(n);
@@ -1893,24 +1971,27 @@
                 return;
             }
 
+            const cols = computeEffectiveCols();
             if (state.viewMode === 'grouped' && state.suitFilter === 'all') {
                 let html = '';
-                for (let n = 6; n >= 0; n--) {
+                for (let n = 0; n <= 6; n++) {
                     const grp = filtered.filter(t => t.a === n);
                     if (!grp.length) continue;
+                    const remInGrp = grp.filter(t => state.tileStatus[t.id] !== 'played').length;
+                    const isComplete = remInGrp === 0;
                     html += `
                         <div class="suit-group">
-                            <div class="suit-group-header">
-                                <span>مجموعة ${SUITS[n].full} (${n})</span>
-                                <span class="card-sub">${grp.length} قطع</span>
+                            <div class="suit-group-header ${isComplete ? 'is-complete' : ''}">
+                                <span class="suit-group-title">سرة ${SUITS[n].full} <span class="card-sub">(${n})</span></span>
+                                <span class="card-sub">${isComplete ? 'نازل الكل ✓' : `باقي ${remInGrp}/${grp.length}`}</span>
                             </div>
-                            <div class="board-grid">${grp.map(tileHTML).join('')}</div>
+                            <div class="board-grid" data-cols="${cols}">${grp.map(tileHTML).join('')}</div>
                         </div>
                     `;
                 }
                 container.innerHTML = html;
             } else {
-                container.innerHTML = `<div class="board-grid">${filtered.map(tileHTML).join('')}</div>`;
+                container.innerHTML = `<div class="board-grid" data-cols="${cols}">${filtered.map(tileHTML).join('')}</div>`;
             }
         }
 
@@ -1918,7 +1999,7 @@
            8. RENDER TAB 2 (SMART ADVISOR & OPEN ENDS)
            ===================================================================== */
         function initOpenEndSelects() {
-            const opts = [6, 5, 4, 3, 2, 1, 0].map(n => `<option value="${n}">${SUITS[n].full} (${n})</option>`).join('');
+            const opts = [0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${SUITS[n].full} (${n})</option>`).join('');
             document.getElementById('openEnd1').innerHTML = opts;
             document.getElementById('openEnd2').innerHTML = opts;
             document.getElementById('openEnd1').value = state.openEnd1;
