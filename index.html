@@ -212,7 +212,8 @@
         body.fit-screen-active .main-content { padding-top: 5px; }
         body.fit-screen-active .suit-group { margin-bottom: 3px; }
         body.fit-screen-active .suit-group-header { padding: 1px 6px; margin-bottom: 2px; font-size: 0.64rem; border-radius: 6px; }
-        body.fit-screen-active .domino-tile { padding: 2px 2px; gap: 2px; }
+        body.fit-screen-active .domino-tile { padding: 2px 2px; gap: 1px; }
+        body.fit-screen-active .sync-note { display: none; }
 
         /* Floating Exit Focus Button */
         .exit-focus-fab {
@@ -598,7 +599,20 @@
             transition: opacity 0.2s ease;
         }
         .suit-group-header.is-complete { opacity: 0.5; }
+        .suit-group-header.is-passed { border-right-color: var(--danger); background: var(--danger-soft); }
         .suit-group-title { display: inline-flex; align-items: center; gap: 4px; }
+
+        .sync-note {
+            font-size: 0.67rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 10px;
+            padding: 5px 8px;
+            margin-bottom: 7px;
+        }
 
         @media (max-width: 500px) {
             .board-grid[data-cols="7"] .domino-tile {
@@ -609,9 +623,8 @@
                 padding: 1px;
             }
             .board-grid[data-cols="7"] .tile-sum {
-                font-size: 0.46rem;
-                bottom: 1px;
-                left: 2px;
+                font-size: 0.5rem;
+                margin-top: 0;
             }
             .board-grid[data-cols="7"] .tile-badge-hand {
                 font-size: 0.48rem;
@@ -743,12 +756,12 @@
         }
 
         .tile-sum {
-            position: absolute;
-            bottom: 2px;
-            left: 4px;
-            font-size: calc(0.54rem * max(0.75, min(1.1, var(--tile-scale))));
+            font-size: calc(0.54rem * max(0.78, min(1.05, var(--tile-scale))));
             font-weight: 800;
-            opacity: 0.78;
+            line-height: 1;
+            margin-top: 1px;
+            opacity: 0.85;
+            direction: ltr;
         }
 
         /* =====================================================================
@@ -1620,9 +1633,9 @@
             if (isFit) {
                 const vh = window.innerHeight;
                 if (state.viewMode === 'grouped') {
-                    // Fit all 7 suit rows + compact headers + doubles + radar into viewport
-                    tScale = Math.max(0.46, Math.min(0.68, (vh - 340) / 680));
-                    dScale = Math.max(0.5, Math.min(0.72, (vh - 330) / 620));
+                    // Fit full 7x7 suit rows + compact headers + doubles + radar
+                    tScale = Math.max(0.44, Math.min(0.62, (vh - 350) / 760));
+                    dScale = Math.max(0.48, Math.min(0.7, (vh - 330) / 640));
                 } else {
                     tScale = Math.max(0.5, Math.min(0.76, (vh - 280) / 560));
                     dScale = Math.max(0.55, Math.min(0.8, (vh - 280) / 540));
@@ -1797,6 +1810,7 @@
                 vibrate();
                 saveState();
                 renderRadar();
+                renderBoard();
                 renderAdvisor();
             } else {
                 setSuitFilter(n);
@@ -1835,7 +1849,7 @@
             renderControls();
             renderBoard();
             showToast(state.viewMode === 'grouped'
-                ? 'عرض السرة: من الأبيض للشاش كل رقم بسطر'
+                ? 'عرض السرة: كل رقم بسطر كامل (7 قطع)'
                 : 'عرض الشبكة: مرتبة من الأبيض للشاش');
         }
 
@@ -1850,6 +1864,7 @@
             state.passes = [];
             saveState();
             renderRadar();
+            renderBoard();
             renderAdvisor();
             showToast('تم مسح سجل الطوفان');
         }
@@ -1943,17 +1958,19 @@
             document.getElementById('radarGrid').innerHTML = html;
         }
 
-        function tileHTML(t) {
+        function tileHTML(t, suitTop = null) {
             const st = state.tileStatus[t.id];
+            const topVal = suitTop === null ? t.a : suitTop;
+            const botVal = suitTop === null ? t.b : (t.a === suitTop ? t.b : t.a);
             const cls = ['domino-tile', st === 'played' ? 'is-played' : '', st === 'hand' ? 'is-hand' : '', t.isDouble ? 'is-double' : ''].join(' ');
             const badge = st === 'hand' ? '<span class="tile-badge-hand">بيدي</span>' : (st === 'played' ? '<span class="tile-badge-played">✓</span>' : '');
             return `
-                <button class="${cls}" onclick="handleTileTap('${t.id}')" aria-label="${t.a}-${t.b}">
+                <button class="${cls}" onclick="handleTileTap('${t.id}')" aria-label="${topVal}-${botVal}">
                     ${badge}
-                    <span class="tile-sum">${t.sum}</span>
-                    ${pipGridHTML(t.a)}
+                    ${pipGridHTML(topVal)}
                     <div class="tile-divider"></div>
-                    ${pipGridHTML(t.b)}
+                    ${pipGridHTML(botVal)}
+                    <span class="tile-sum">${t.sum}</span>
                 </button>
             `;
         }
@@ -1973,25 +1990,44 @@
 
             const cols = computeEffectiveCols();
             if (state.viewMode === 'grouped' && state.suitFilter === 'all') {
-                let html = '';
+                let html = `<div class="sync-note">كل سرة بيها جميع قطع الرقم (7) — والقطعة المشتركة تتحدث بالسرتين تلقائياً (الفعلي: 28 قطعة)</div>`;
                 for (let n = 0; n <= 6; n++) {
-                    const grp = filtered.filter(t => t.a === n);
-                    if (!grp.length) continue;
-                    const remInGrp = grp.filter(t => state.tileStatus[t.id] !== 'played').length;
+                    const allInSuit = ALL_TILES.filter(t => t.a === n || t.b === n);
+                    const remInGrp = allInSuit.filter(t => state.tileStatus[t.id] !== 'played').length;
                     const isComplete = remInGrp === 0;
+                    const isPassed = state.passes.includes(n);
+                    const grp = filtered
+                        .filter(t => t.a === n || t.b === n)
+                        .sort((x, y) => {
+                            const px = x.a === n ? x.b : x.a;
+                            const py = y.a === n ? y.b : y.a;
+                            return px - py;
+                        });
+                    if (!grp.length) continue;
+                    const statusText = isComplete
+                        ? 'نازل الكل ✓'
+                        : `باقي ${remInGrp}/7${isPassed ? ' · طاف 🚫' : ''}`;
                     html += `
                         <div class="suit-group">
-                            <div class="suit-group-header ${isComplete ? 'is-complete' : ''}">
+                            <div class="suit-group-header ${isComplete ? 'is-complete' : ''} ${isPassed && !isComplete ? 'is-passed' : ''}">
                                 <span class="suit-group-title">سرة ${SUITS[n].full} <span class="card-sub">(${n})</span></span>
-                                <span class="card-sub">${isComplete ? 'نازل الكل ✓' : `باقي ${remInGrp}/${grp.length}`}</span>
+                                <span class="card-sub">${statusText}</span>
                             </div>
-                            <div class="board-grid" data-cols="${cols}">${grp.map(tileHTML).join('')}</div>
+                            <div class="board-grid" data-cols="${cols}">${grp.map(t => tileHTML(t, n)).join('')}</div>
                         </div>
                     `;
                 }
                 container.innerHTML = html;
+            } else if (typeof state.suitFilter === 'number') {
+                const n = state.suitFilter;
+                const sortedFiltered = [...filtered].sort((x, y) => {
+                    const px = x.a === n ? x.b : x.a;
+                    const py = y.a === n ? y.b : y.a;
+                    return px - py;
+                });
+                container.innerHTML = `<div class="board-grid" data-cols="${cols}">${sortedFiltered.map(t => tileHTML(t, n)).join('')}</div>`;
             } else {
-                container.innerHTML = `<div class="board-grid" data-cols="${cols}">${filtered.map(tileHTML).join('')}</div>`;
+                container.innerHTML = `<div class="board-grid" data-cols="${cols}">${filtered.map(t => tileHTML(t)).join('')}</div>`;
             }
         }
 
